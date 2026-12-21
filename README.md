@@ -119,3 +119,11 @@ npm run dev
 - Added a clear search button.
 - Displayed the matching contact count.
 - Added a no-results message.
+
+## Phase 8 - Category Filtering
+
+- Added category filter buttons.
+- Filter contacts by Mentor, Judge and Sponsor.
+- Added active category highlighting.
+- Integrated category filtering with search.
+- Improved directory navigation.

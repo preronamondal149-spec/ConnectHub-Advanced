@@ -7,21 +7,35 @@ import ContactCard from "../components/ContactCard";
 import SearchBar from "../components/SearchBar";
 import { initialContacts } from "../data/contacts";
 import "../styles/DirectoryPage.css";
+import CategoryFilter from '../components/CategoryFilter';
+import type { ContactCategory } from '../types/Contact';
 
 function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState("");
 
   const query = searchTerm.trim().toLowerCase();
 
-  const filteredContacts = initialContacts.filter((contact) =>
-    [
-      contact.name,
-      contact.email,
-      contact.organization,
-      contact.designation,
-      contact.category
-    ].some((field) => field.toLowerCase().includes(query))
+  const [selectedCategory, setSelectedCategory] =
+  useState<'All' | ContactCategory>('All');
+
+  const filteredContacts = initialContacts.filter((contact) => {
+
+  const matchesSearch = [
+    contact.name,
+    contact.email,
+    contact.organization,
+    contact.designation,
+    contact.category
+  ].some((field) =>
+    field.toLowerCase().includes(searchTerm.toLowerCase())
   );
+
+  const matchesCategory =
+    selectedCategory === 'All' ||
+    contact.category === selectedCategory;
+
+  return matchesSearch && matchesCategory;
+});
 
   const mentors = initialContacts.filter(
     contact => contact.category === "Mentor"
@@ -79,6 +93,11 @@ function DirectoryPage() {
           </div>
 
           <SearchBar value={searchTerm} onChange={setSearchTerm} />
+
+          <CategoryFilter
+  selectedCategory={selectedCategory}
+  onCategoryChange={setSelectedCategory}
+/>
 
           <p className="results-count" aria-live="polite">
             Showing {filteredContacts.length} of {initialContacts.length} contacts
