@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useState, useEffect } from 'react';
 import { Users, GraduationCap, Gavel, Handshake } from "lucide-react";
 import Navbar from "../components/Navbar";
 import StatCard from "../components/StatCard";
@@ -14,7 +14,23 @@ import type { Contact } from '../types/Contact';
 
 function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState("");
-    const [contacts, setContacts] = useState<Contact[]>(initialContacts);
+    const [contacts, setContacts] = useState<Contact[]>(() => {
+  try {
+    const savedContacts = localStorage.getItem('connecthub-contacts');
+
+    return savedContacts
+      ? JSON.parse(savedContacts)
+      : initialContacts;
+  } catch {
+    return initialContacts;
+  }
+});
+useEffect(() => {
+  localStorage.setItem(
+    'connecthub-contacts',
+    JSON.stringify(contacts)
+  );
+}, [contacts]);
     const [showModal, setShowModal] = useState(false); 
 
   const query = searchTerm.trim().toLowerCase();
