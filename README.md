@@ -109,3 +109,13 @@ npm run dev
 - Implemented hover animations.
 - Created a responsive contact grid.
 - Rendered all nine sample contacts dynamically.
+
+
+### Phase 7: Advanced Search
+
+- Created a reusable SearchBar component.
+- Implemented real-time, case-insensitive search.
+- Added search by name, email, organization, designation and category.
+- Added a clear search button.
+- Displayed the matching contact count.
+- Added a no-results message.

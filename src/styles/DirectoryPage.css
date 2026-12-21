@@ -123,3 +123,31 @@
     grid-template-columns: 1fr;
   }
 }
+
+
+.results-count {
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.empty-state {
+  padding: 40px 16px;
+  text-align: center;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 12px;
+}
+
+.empty-state h3 {
+  color: #1e293b;
+  margin-bottom: 8px;
+}
+
+.empty-state button {
+  margin-top: 16px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+}
