@@ -2,11 +2,11 @@
 import { Users, GraduationCap, Gavel, Handshake } from "lucide-react";
 import Navbar from "../components/Navbar";
 import StatCard from "../components/StatCard";
+import ContactCard from "../components/ContactCard";
 import { initialContacts } from "../data/contacts";
 import "../styles/DirectoryPage.css";
 
 function DirectoryPage() {
-
   const totalContacts = initialContacts.length;
 
   const mentors = initialContacts.filter(
@@ -30,7 +30,6 @@ function DirectoryPage() {
 
         <header className="dashboard-header">
           <h1>Contact Dashboard</h1>
-
           <p>
             Manage and discover mentors, judges and sponsors.
           </p>
@@ -69,11 +68,23 @@ function DirectoryPage() {
         </section>
 
         <section className="directory-section">
-          <h2>Contact Directory</h2>
 
-          <p>
-            Browse and manage your contacts.
-          </p>
+          <div className="directory-heading">
+            <h2>Contact Directory</h2>
+            <p>Browse and manage your contacts.</p>
+          </div>
+
+          <div className="contact-grid">
+
+            {initialContacts.map(contact => (
+              <ContactCard
+                key={contact.id}
+                contact={contact}
+              />
+            ))}
+
+          </div>
+
         </section>
 
       </main>
