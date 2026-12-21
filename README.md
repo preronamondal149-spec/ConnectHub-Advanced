@@ -55,3 +55,23 @@ npm install
 npm run dev
 ```
 - [x] Project setup
+
+
+### Phase 3: Professional Folder Architecture
+
+- Removed unnecessary Vite starter assets.
+- Created a scalable project folder structure.
+- Separated components, pages, data and types.
+- Prepared folders for custom hooks and utilities.
+- Added global CSS styling.
+- Removed the default Vite interface.
+
+### Project Architecture
+
+- components/ - Reusable UI components
+- pages/ - Application pages
+- data/ - Sample contact data
+- types/ - TypeScript definitions
+- hooks/ - Custom React hooks
+- utils/ - Helper functions
+- styles/ - CSS stylesheets
