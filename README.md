@@ -75,3 +75,13 @@ npm run dev
 - hooks/ - Custom React hooks
 - utils/ - Helper functions
 - styles/ - CSS stylesheets
+
+
+### Phase 4: Contact Data and TypeScript
+
+- Created a strongly typed Contact interface.
+- Defined Mentor, Judge and Sponsor categories.
+- Added nine hardcoded sample contacts.
+- Implemented unique contact IDs.
+- Added favourite status and avatar colors.
+- Tested contact rendering using React.
