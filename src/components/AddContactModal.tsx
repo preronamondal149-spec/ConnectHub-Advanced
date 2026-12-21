@@ -5,49 +5,69 @@ import '../styles/AddContactModal.css';
 interface Props {
   onClose: () => void;
   onAdd: (contact: Contact) => void;
+  editingContact?: Contact | null;
 }
 
-function AddContactModal({ onClose, onAdd }: Props) {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [phone, setPhone] = useState('');
-  const [organization, setOrganization] = useState('');
-  const [designation, setDesignation] = useState('');
+function AddContactModal({
+  onClose,
+  onAdd,
+  editingContact
+}: Props) {
+
+  const [name, setName] = useState(editingContact?.name ?? '');
+  const [email, setEmail] = useState(editingContact?.email ?? '');
+  const [phone, setPhone] = useState(editingContact?.phone ?? '');
+
+  const [organization, setOrganization] =
+    useState(editingContact?.organization ?? '');
+
+  const [designation, setDesignation] =
+    useState(editingContact?.designation ?? '');
+
   const [category, setCategory] =
-    useState<ContactCategory>('Mentor');
+    useState<ContactCategory>(editingContact?.category ?? 'Mentor');
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     if (!name.trim() || !email.trim()) return;
 
-    const newContact: Contact = {
-      id: Date.now(),
+    const updatedContact: Contact = {
+      id: editingContact?.id ?? Date.now(),
       name: name.trim(),
       email: email.trim(),
       phone: phone.trim(),
       organization: organization.trim(),
       designation: designation.trim(),
       category,
-      isFavorite: false,
-      color: '#ede9fe'
+      isFavorite: editingContact?.isFavorite ?? false,
+      color: editingContact?.color ?? '#ede9fe'
     };
 
-    onAdd(newContact);
+    onAdd(updatedContact);
     onClose();
   };
 
   return (
     <div className="modal-overlay">
       <div className="contact-modal">
+
         <div className="modal-header">
-          <h2>Add New Contact</h2>
-          <button className="close-btn" onClick={onClose}>
+          <h2>
+            {editingContact ? 'Edit Contact' : 'Add New Contact'}
+          </h2>
+
+          <button
+            type="button"
+            className="close-btn"
+            onClick={onClose}
+          >
             ×
           </button>
         </div>
 
         <form onSubmit={handleSubmit} className="contact-form">
+
           <label>Full Name *</label>
           <input
             value={name}
@@ -100,13 +120,17 @@ function AddContactModal({ onClose, onAdd }: Props) {
           </select>
 
           <div className="modal-actions">
+
             <button type="button" onClick={onClose}>
               Cancel
             </button>
+
             <button type="submit" className="save-contact">
-              Save Contact
+              {editingContact ? 'Update Contact' : 'Save Contact'}
             </button>
+
           </div>
+
         </form>
       </div>
     </div>

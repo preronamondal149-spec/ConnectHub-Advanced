@@ -142,3 +142,11 @@ npm run dev
 - Automatically saves contacts using localStorage.
 - Restores contacts after page refresh.
 - Preserves directory functionality.
+
+## Phase 11 - Edit Contact
+
+- Added edit contact functionality.
+- Reused the existing contact form.
+- Added pre-filled contact details.
+- Updated contact statistics dynamically.
+- Saved edited contacts using localStorage.

@@ -120,3 +120,23 @@
   color: #2563eb;
   text-decoration: underline;
 }
+
+.edit-contact-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+  padding: 10px;
+  border: 1px solid #c7d2fe;
+  border-radius: 8px;
+  background: #eef2ff;
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.edit-contact-btn:hover {
+  background: #e0e7ff;
+}
