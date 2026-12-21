@@ -1,50 +1,57 @@
+# React + TypeScript + Vite
 
-# ConnectHub – Searchable Contact Directory
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-ConnectHub is an advanced, responsive web application
-for managing and discovering contacts such as mentors,
-judges, and sponsors.
+Currently, two official plugins are available:
 
-## Project Objectives
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-- Build a searchable contact directory.
-- Implement real-time search and category filters.
-- Create a modern and responsive user interface.
-- Manage contacts using local storage.
-- Maintain project history using Git and GitHub.
+## React Compiler
 
-## Technology Stack
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-- React.js
-- TypeScript
-- Vite
-- CSS3
-- Git & GitHub
-- Vercel
+## Expanding the Oxlint configuration
 
-## Planned Features
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
 
-- [ ] Project setup
-- [ ] Dashboard layout
-- [ ] Contact cards
-- [ ] Real-time search
-- [ ] Category filtering
-- [ ] Add contacts
-- [ ] Edit and delete contacts
-- [ ] Favourite contacts
-- [ ] Local storage
-- [ ] Dark mode
-- [ ] Responsive design
-- [ ] Deployment
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
+```
 
-## Development Progress
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
 
-### Phase 1: Repository Initialization
-- Created the project repository.
-- Initialized Git version control.
-- Published the repository to GitHub.
-- Created the initial project documentation.
 
-## Project Status
+### Phase 2: React and TypeScript Setup
 
-🚧 Under Development
+- Initialized React with TypeScript using Vite.
+- Installed project dependencies using npm.
+- Installed Lucide React for professional icons.
+- Successfully launched the local development server.
+
+### How to Run Locally
+
+1. Clone the repository.
+2. Open the project directory.
+3. Install dependencies.
+
+```bash
+npm install
+```
+
+4. Start the development server.
+
+```bash
+npm run dev
+```
+- [x] Project setup
