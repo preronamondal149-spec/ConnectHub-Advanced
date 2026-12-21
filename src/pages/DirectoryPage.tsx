@@ -9,16 +9,24 @@ import { initialContacts } from "../data/contacts";
 import "../styles/DirectoryPage.css";
 import CategoryFilter from '../components/CategoryFilter';
 import type { ContactCategory } from '../types/Contact';
+import AddContactModal from '../components/AddContactModal';
+import type { Contact } from '../types/Contact';
 
 function DirectoryPage() {
   const [searchTerm, setSearchTerm] = useState("");
+    const [contacts, setContacts] = useState<Contact[]>(initialContacts);
+    const [showModal, setShowModal] = useState(false); 
 
   const query = searchTerm.trim().toLowerCase();
 
   const [selectedCategory, setSelectedCategory] =
   useState<'All' | ContactCategory>('All');
 
-  const filteredContacts = initialContacts.filter((contact) => {
+  const handleAddContact = (newContact: Contact) => {
+  setContacts((prev) => [...prev, newContact]);
+};
+
+  const filteredContacts = contacts.filter((contact) => {
 
   const matchesSearch = [
     contact.name,
@@ -91,6 +99,12 @@ function DirectoryPage() {
             <h2>Contact Directory</h2>
             <p>Search and browse your contacts.</p>
           </div>
+            <button
+  className="add-contact-btn"
+  onClick={() => setShowModal(true)}
+>
+  + Add Contact
+</button>
 
           <SearchBar value={searchTerm} onChange={setSearchTerm} />
 
@@ -120,6 +134,12 @@ function DirectoryPage() {
           )}
         </section>
       </main>
+      {showModal && (
+  <AddContactModal
+    onClose={() => setShowModal(false)}
+    onAdd={handleAddContact}
+  />
+)}
     </div>
   );
 }
