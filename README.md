@@ -1,36 +1,56 @@
-# React + TypeScript + Vite
+# ContactHub — Contact Directory
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive React, TypeScript, and Vite contact directory for managing and discovering **Mentors**, **Judges**, and **Sponsors**, with persistent `localStorage` storage.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Dashboard statistics cards (Total Contacts, Mentors, Judges, Sponsors)
+- Interactive sidebar navigation (`Dashboard`, `Contacts`, `Favourites`)
+- Real-time, case-insensitive search across name, email, organization, designation, and category
+- Category and favourites filtering (combined with search)
+- Add, edit, and delete contacts with confirmation and form validation
+- Accessible contact modal (keyboard Escape, backdrop click, ARIA attributes)
+- Automatic persistence using `localStorage` with safe validation
 
-## React Compiler
+## How to Run Locally
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+1. Clone the repository and open the project directory.
+2. Install dependencies:
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+3. Start the development server:
 
+```bash
+npm run dev
+```
+
+## Build & Deploy
+
+Create a production build:
+
+```bash
+npm run lint
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+The static production bundle is generated in `dist/` and can be deployed directly to **Vercel**, **Netlify**, **Cloudflare Pages**, or any static hosting provider:
+
+- **Build command:** `npm run build`
+- **Output directory:** `dist`
+- **Environment variables:** None required (uses browser `localStorage`)
+
+---
+
+### Project History
 
 ### Phase 2: React and TypeScript Setup
 
@@ -39,21 +59,6 @@ See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rule
 - Installed Lucide React for professional icons.
 - Successfully launched the local development server.
 
-### How to Run Locally
-
-1. Clone the repository.
-2. Open the project directory.
-3. Install dependencies.
-
-```bash
-npm install
-```
-
-4. Start the development server.
-
-```bash
-npm run dev
-```
 - [x] Project setup
 
 
@@ -62,19 +67,16 @@ npm run dev
 - Removed unnecessary Vite starter assets.
 - Created a scalable project folder structure.
 - Separated components, pages, data and types.
-- Prepared folders for custom hooks and utilities.
 - Added global CSS styling.
 - Removed the default Vite interface.
 
 ### Project Architecture
 
-- components/ - Reusable UI components
-- pages/ - Application pages
-- data/ - Sample contact data
-- types/ - TypeScript definitions
-- hooks/ - Custom React hooks
-- utils/ - Helper functions
-- styles/ - CSS stylesheets
+- `src/components/` - Reusable UI components
+- `src/pages/` - Application pages
+- `src/data/` - Sample contact data
+- `src/types/` - TypeScript definitions
+- `src/styles/` - CSS stylesheets
 
 
 ### Phase 4: Contact Data and TypeScript
