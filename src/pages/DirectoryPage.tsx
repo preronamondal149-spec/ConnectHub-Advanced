@@ -91,26 +91,20 @@ function DirectoryPage() {
     setEditingContact(null);
   };
 
-  const filteredContacts = contacts.filter((contact) => {
+ const filteredContacts = contacts.filter((contact) => {
+  const matchesSearch =
+    contact.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    contact.email.toLowerCase().includes(searchTerm.toLowerCase());
 
-    const matchesSearch = [
-      contact.name,
-      contact.email,
-      contact.organization,
-      contact.designation,
-      contact.category
-    ].some((field) =>
-      field.toLowerCase().includes(query)
-    );
+  const matchesCategory =
+    selectedCategory === "All" ||
+    contact.category === selectedCategory;
 
-    const matchesCategory =
-      selectedCategory === 'All' ||
-      contact.category === selectedCategory;
+  const matchesFavorite =
+    !showFavorites || contact.isFavorite;
 
-   const matchesFavorite =
-  !showFavorites || contact.isFavorite;
-
-return matchesSearch && matchesCategory && matchesFavorite;
+  return matchesSearch && matchesCategory && matchesFavorite;
+});
 
   const mentors = contacts.filter(
     contact => contact.category === "Mentor"

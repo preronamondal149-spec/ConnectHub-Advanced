@@ -11,7 +11,7 @@ function Navbar() {
           <Users size={25} />
         </div>
 
-        <h2>ConnectHub</h2>
+        <h2>ContactHub</h2>
       </div>
 
       <div className="sidebar-menu">
@@ -36,7 +36,7 @@ function Navbar() {
       </div>
 
       <div className="sidebar-footer">
-        <p>ConnectHub</p>
+        <p>ContactHub</p>
         <small>Contact Directory v1.0</small>
       </div>
 
