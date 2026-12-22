@@ -8,7 +8,19 @@ interface ContactCardProps {
   onDelete: (id: number) => void;
 }
 
-function ContactCard({ contact, onEdit, onDelete }: ContactCardProps) {
+interface ContactCardProps {
+  contact: Contact;
+  onEdit: (contact: Contact) => void;
+  onDelete: (id: number) => void;
+  onFavorite: (id: number) => void;
+}
+
+function ContactCard({
+  contact,
+  onEdit,
+  onDelete,
+  onFavorite
+}: ContactCardProps) {
   const initials = contact.name
     .split(" ")
     .map(word => word[0])
@@ -28,13 +40,24 @@ function ContactCard({ contact, onEdit, onDelete }: ContactCardProps) {
         </div>
 
         <button
-          className="favorite-button"
-          aria-label={`Favourite ${contact.name}`}
-          title="Favourite"
-          disabled
-        >
-          <Star size={20} />
-        </button>
+  type="button"
+  className={`favorite-button ${
+    contact.isFavorite ? 'is-favorite' : ''
+  }`}
+  aria-label={`Toggle favourite for ${contact.name}`}
+  aria-pressed={contact.isFavorite}
+  title={
+    contact.isFavorite
+      ? 'Remove from favourites'
+      : 'Add to favourites'
+  }
+  onClick={() => onFavorite(contact.id)}
+>
+  <Star
+    size={20}
+    fill={contact.isFavorite ? 'currentColor' : 'none'}
+  />
+</button>
 
       </div>
 

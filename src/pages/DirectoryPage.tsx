@@ -14,6 +14,7 @@ function DirectoryPage() {
 
   const [searchTerm, setSearchTerm] = useState("");
 
+  const [showFavorites, setShowFavorites] = useState(false);
   const [contacts, setContacts] = useState<Contact[]>(() => {
     try {
       const savedContacts = localStorage.getItem('connecthub-contacts');
@@ -57,11 +58,22 @@ function DirectoryPage() {
     'Are you sure you want to delete this contact?'
   );
 
+
   if (confirmDelete) {
     setContacts((prev) =>
       prev.filter((contact) => contact.id !== id)
     );
   }
+};
+
+  const handleFavorite = (id: number) => {
+  setContacts((prev) =>
+    prev.map((contact) =>
+      contact.id === id
+        ? { ...contact, isFavorite: !contact.isFavorite }
+        : contact
+    )
+  );
 };
 
   const handleUpdateContact = (updatedContact: Contact) => {
@@ -95,8 +107,10 @@ function DirectoryPage() {
       selectedCategory === 'All' ||
       contact.category === selectedCategory;
 
-    return matchesSearch && matchesCategory;
-  });
+   const matchesFavorite =
+  !showFavorites || contact.isFavorite;
+
+return matchesSearch && matchesCategory && matchesFavorite;
 
   const mentors = contacts.filter(
     contact => contact.category === "Mentor"
@@ -181,6 +195,16 @@ function DirectoryPage() {
             onCategoryChange={setSelectedCategory}
           />
 
+          <button
+  type="button"
+  className={`favorites-filter ${
+    showFavorites ? 'active' : ''
+  }`}
+  onClick={() => setShowFavorites(!showFavorites)}
+>
+  {showFavorites ? 'Show All Contacts' : '⭐ Favourites'}
+</button>
+
           <p className="results-count" aria-live="polite">
             Showing {filteredContacts.length} of {contacts.length} contacts
           </p>
@@ -196,6 +220,7 @@ function DirectoryPage() {
                 onClick={() => {
                   setSearchTerm("");
                   setSelectedCategory('All');
+                  setShowFavorites(false);
                 }}
               >
                 Clear search and filters
@@ -211,6 +236,7 @@ function DirectoryPage() {
   contact={contact}
   onEdit={handleEditContact}
   onDelete={handleDeleteContact}
+  onFavorite={handleFavorite}
 />
               ))}
             </div>

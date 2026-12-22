@@ -157,3 +157,10 @@ npm run dev
 - Added deletion confirmation.
 - Updated dashboard statistics after deletion.
 - Persisted deleted contacts using localStorage.
+
+## Phase 13 - Favourite Contacts
+
+- Added functional favourite star buttons.
+- Added favourite contact filtering.
+- Integrated favourites with search and categories.
+- Persisted favourite status using localStorage.
