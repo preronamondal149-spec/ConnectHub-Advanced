@@ -25,6 +25,8 @@ function CategoryFilter({
       {categories.map((category) => (
         <button
           key={category}
+          type="button"
+          aria-pressed={selectedCategory === category}
           className={`filter-btn ${
             selectedCategory === category ? 'active' : ''
           }`}

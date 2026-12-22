@@ -2,38 +2,60 @@
 import { Users, LayoutDashboard, Star, ContactRound } from "lucide-react";
 import "../styles/Navbar.css";
 
-function Navbar() {
+export type NavView = "dashboard" | "contacts" | "favourites";
+
+interface NavbarProps {
+  activeView?: NavView;
+  onNavigate?: (view: NavView) => void;
+}
+
+function Navbar({ activeView = "dashboard", onNavigate }: NavbarProps) {
   return (
     <aside className="sidebar">
 
       <div className="brand">
         <div className="brand-icon">
-          <Users size={25} />
+          <Users size={25} aria-hidden="true" />
         </div>
 
         <h2>ContactHub</h2>
       </div>
 
-      <div className="sidebar-menu">
+      <nav className="sidebar-menu" aria-label="Main menu">
 
         <p className="menu-label">MAIN MENU</p>
 
-        <div className="menu-item active">
-          <LayoutDashboard size={20} />
+        <button
+          type="button"
+          className={`menu-item ${activeView === "dashboard" ? "active" : ""}`}
+          aria-current={activeView === "dashboard" ? "page" : undefined}
+          onClick={() => onNavigate?.("dashboard")}
+        >
+          <LayoutDashboard size={20} aria-hidden="true" />
           <span>Dashboard</span>
-        </div>
+        </button>
 
-        <div className="menu-item">
-          <ContactRound size={20} />
+        <button
+          type="button"
+          className={`menu-item ${activeView === "contacts" ? "active" : ""}`}
+          aria-current={activeView === "contacts" ? "page" : undefined}
+          onClick={() => onNavigate?.("contacts")}
+        >
+          <ContactRound size={20} aria-hidden="true" />
           <span>Contacts</span>
-        </div>
+        </button>
 
-        <div className="menu-item">
-          <Star size={20} />
+        <button
+          type="button"
+          className={`menu-item ${activeView === "favourites" ? "active" : ""}`}
+          aria-current={activeView === "favourites" ? "page" : undefined}
+          onClick={() => onNavigate?.("favourites")}
+        >
+          <Star size={20} aria-hidden="true" />
           <span>Favourites</span>
-        </div>
+        </button>
 
-      </div>
+      </nav>
 
       <div className="sidebar-footer">
         <p>ContactHub</p>
