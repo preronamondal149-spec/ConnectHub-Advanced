@@ -43,10 +43,15 @@
   align-items: center;
   justify-content: center;
   color: #94a3b8;
+  cursor: pointer;
 }
 
-.favorite-button:disabled {
-  cursor: not-allowed;
+.favorite-button:hover {
+  color: #eab308;
+}
+
+.favorite-button.is-favorite {
+  color: #eab308;
 }
 
 .contact-name h3 {
@@ -126,8 +131,6 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 100%;
-  margin-top: 16px;
   padding: 10px;
   border: 1px solid #c7d2fe;
   border-radius: 8px;
@@ -170,18 +173,4 @@
 
 .delete-contact-btn:hover {
   background: #fee2e2;
-}
-
-.favorite-button {
-  cursor: pointer;
-  opacity: 1;
-  color: #94a3b8;
-}
-
-.favorite-button:hover {
-  color: #eab308;
-}
-
-.favorite-button.is-favorite {
-  color: #eab308;
 }

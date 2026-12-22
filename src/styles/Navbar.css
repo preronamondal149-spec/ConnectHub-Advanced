@@ -51,13 +51,28 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  width: 100%;
   padding: 14px;
+  border: none;
   border-radius: 10px;
+  background: transparent;
   color: #475569;
   font-weight: 500;
+  text-align: left;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.menu-item:hover {
+  background: #f1f5f9;
+  color: #1e293b;
 }
 
 .menu-item.active {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.menu-item.active:hover {
   background: #dbeafe;
   color: #2563eb;
 }
