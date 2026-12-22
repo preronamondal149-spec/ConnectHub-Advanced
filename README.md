@@ -150,3 +150,10 @@ npm run dev
 - Added pre-filled contact details.
 - Updated contact statistics dynamically.
 - Saved edited contacts using localStorage.
+
+## Phase 12 - Delete Contact
+
+- Added delete buttons to contact cards.
+- Added deletion confirmation.
+- Updated dashboard statistics after deletion.
+- Persisted deleted contacts using localStorage.

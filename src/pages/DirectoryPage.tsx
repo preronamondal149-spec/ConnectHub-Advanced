@@ -52,6 +52,18 @@ function DirectoryPage() {
     setShowModal(true);
   };
 
+  const handleDeleteContact = (id: number) => {
+  const confirmDelete = window.confirm(
+    'Are you sure you want to delete this contact?'
+  );
+
+  if (confirmDelete) {
+    setContacts((prev) =>
+      prev.filter((contact) => contact.id !== id)
+    );
+  }
+};
+
   const handleUpdateContact = (updatedContact: Contact) => {
     setContacts((prev) =>
       prev.map((contact) =>
@@ -195,10 +207,11 @@ function DirectoryPage() {
             <div className="contact-grid">
               {filteredContacts.map(contact => (
                 <ContactCard
-                  key={contact.id}
-                  contact={contact}
-                  onEdit={handleEditContact}
-                />
+  key={contact.id}
+  contact={contact}
+  onEdit={handleEditContact}
+  onDelete={handleDeleteContact}
+/>
               ))}
             </div>
 

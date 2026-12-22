@@ -1,13 +1,14 @@
-import { Mail, Phone, Building2, Star, Pencil } from "lucide-react";
+import { Mail, Phone, Building2, Star, Pencil, Trash2 } from "lucide-react";
 import type { Contact } from "../types/Contact";
 import "../styles/ContactCard.css";
 
 interface ContactCardProps {
   contact: Contact;
   onEdit: (contact: Contact) => void;
+  onDelete: (id: number) => void;
 }
 
-function ContactCard({ contact, onEdit }: ContactCardProps) {
+function ContactCard({ contact, onEdit, onDelete }: ContactCardProps) {
   const initials = contact.name
     .split(" ")
     .map(word => word[0])
@@ -71,13 +72,25 @@ function ContactCard({ contact, onEdit }: ContactCardProps) {
 
       </div>
 
-      <button
-        className="edit-contact-btn"
-        onClick={() => onEdit(contact)}
-      >
-        <Pencil size={16} />
-        Edit Contact
-      </button>
+      <div className="contact-actions">
+
+  <button
+    className="edit-contact-btn"
+    onClick={() => onEdit(contact)}
+  >
+    <Pencil size={16} />
+    Edit
+  </button>
+
+  <button
+    className="delete-contact-btn"
+    onClick={() => onDelete(contact.id)}
+  >
+    <Trash2 size={16} />
+    Delete
+  </button>
+
+</div>
 
     </article>
   );
